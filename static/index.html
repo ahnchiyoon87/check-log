@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>설비 점검 일지</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314305c'/%3E%3Cpath d='M6 17h5l3-7 5 13 3-6h4' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9"/><path d="M6 17h5l3-7 5 13 3-6h4"/></svg>
+        설비 점검 일지
+      </a>
+      <dl class="env" id="env" hidden>
+        <div><dt>실행한 곳</dt><dd id="where"></dd></div>
+        <div><dt>저장하는 곳</dt><dd id="saved"></dd></div>
+      </dl>
+      <button class="button strong" data-open>점검 기록하기</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="broken" id="broken" role="alert" hidden>
+      <p><b>서버와 연결이 끊겼습니다.</b> 인터넷을 확인하고 다시 불러오세요.</p>
+      <button class="button" id="retry">다시 불러오기</button>
+    </div>
+
+    <section class="now" aria-live="polite">
+      <h1 id="headline" class="loading">불러오는 중</h1>
+      <p id="latest"></p>
+      <ul id="alerts"></ul>
+    </section>
+
+    <section>
+      <h2>설비</h2>
+      <div class="machines" id="machines"><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <section id="history">
+      <div class="head">
+        <h2>점검 기록</h2>
+        <div class="filters" id="filters" role="group" aria-label="보고 싶은 기록 고르기"></div>
+      </div>
+      <div id="log"></div>
+    </section>
+  </main>
+
+  <div class="dock"><button class="button strong" data-open>점검 기록하기</button></div>
+
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <form id="form" novalidate>
+      <div class="sheet-head">
+        <h2 id="sheet-title">점검 기록하기</h2>
+        <button type="button" class="icon" id="close" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <fieldset>
+        <legend>어떤 설비인가요?</legend>
+        <div class="choices" id="choices"></div>
+      </fieldset>
+      <div class="field">
+        <label for="temp">지금 온도</label>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="1도 내리기"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <span><input id="temp" type="number" inputmode="decimal" step="0.1" placeholder="0.0" autocomplete="off"><em>°C</em></span>
+          <button type="button" data-step="1" aria-label="1도 올리기"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+        <p class="judge" id="judge" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="memo">메모</label>
+        <div class="chips" id="chips"></div>
+        <input id="memo" type="text" maxlength="60" placeholder="눈에 띄는 것을 적어 주세요" autocomplete="off">
+      </div>
+      <p class="error" id="error" role="alert"></p>
+      <button class="button strong wide" id="save">저장하기</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"><span></span><button type="button"></button></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

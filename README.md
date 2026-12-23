@@ -7,7 +7,7 @@
 |---|---|
 | `app.py` | 화면을 보여 주고, 적은 점검을 받습니다 |
 | `store.py` | 점검 기록을 저장합니다. 지금은 서버 안에 두어서, 서버가 꺼지면 새로 적은 기록이 사라집니다 |
-| `index.html` | 화면 |
-| `sample.csv` | 처음에 보이는 예시 기록 |
+| `static/` | 화면 — 글(`index.html`), 모양(`style.css`), 움직임(`app.js`) |
+| `sample.csv` · `sample.py` | 처음에 보이는 예시 기록 |
 
 데이터베이스까지 붙인 완성본은 `with-database` 브랜치에 있습니다.

@@ -1,13 +1,11 @@
 """설비 점검 일지 — 점검한 온도와 메모를 남기고, 기준을 넘은 설비를 모아 본다."""
 import os
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
-from flask import Flask, jsonify, request, send_file
+from flask import Flask, jsonify, request
 
 import store
 
-HERE = Path(__file__).parent
 KOREA = timezone(timedelta(hours=9))
 MACHINES = {"1호 펌프": 60, "2호 펌프": 60, "냉각기": 30, "공기 압축기": 80}  # 설비: 기준 온도
 
@@ -19,6 +17,7 @@ else:
     WHERE = "내 PC"
 
 app = Flask(__name__)
+app.json.sort_keys = False  # 설비를 위에 적은 차례대로 보여 준다
 
 
 def refuse(message):
@@ -27,7 +26,7 @@ def refuse(message):
 
 @app.get("/")
 def home():
-    return send_file(HERE / "index.html")
+    return app.send_static_file("index.html")
 
 
 @app.get("/api/checks")
@@ -55,9 +54,14 @@ def add():
     return jsonify(ok=True), 201
 
 
-@app.post("/api/checks/<check_id>/done")
-def finish(check_id):
-    return (jsonify(ok=True), 200) if store.finish(check_id) else (jsonify(error="없는 기록입니다."), 404)
+@app.patch("/api/checks/<check_id>")
+def change(check_id):
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict) or not isinstance(body.get("done"), bool):
+        return refuse("조치 완료인지 아닌지를 알 수 없습니다.")
+    if not store.set_done(check_id, body["done"]):
+        return jsonify(error="없는 기록입니다."), 404
+    return jsonify(ok=True)
 
 
 if __name__ == "__main__":
