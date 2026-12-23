@@ -7,8 +7,8 @@
 |---|---|
 | `app.py` | 화면을 보여 주고, 적은 점검을 받습니다 |
 | `store.py` | 점검 기록을 저장합니다. 구글의 데이터베이스(Firestore)에 두어서, 서버가 꺼져도 남습니다 |
-| `index.html` | 화면 |
+| `static/` | 화면 — 글(`index.html`), 모양(`style.css`), 움직임(`app.js`) |
 | `Dockerfile` | 이미지를 만드는 설명서 |
-| `sample.csv` | 처음에 보이는 예시 기록 |
+| `sample.csv` · `sample.py` | 처음에 보이는 예시 기록 |
 
 데이터베이스까지 붙인 완성본입니다. 처음 판은 `main` 브랜치에 있습니다.
